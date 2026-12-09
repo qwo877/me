@@ -19,17 +19,19 @@ document.addEventListener('DOMContentLoaded', () => {
     { name: '郭10',         url: 'https://www.yilin0121.com/',                 img: 'images/avatar.webp',        desc: '觀念考不到5級的115特選生', socials: [{ type: 'web', url: 'https://yilinguo121.github.io/' }] },
     { name: 'YD',           url: 'https://www.kuang-ti.com',                   img: 'https://www.kuang-ti.com/logo.png', desc: '一名創新者、網頁工程師，想構建讓社會更好的系統', socials: [{ type: 'git', url: 'https://github.com/yd-tw' }] },
     { name: 'yimang',       url: 'https://yimang.tw',                          img: 'https://yimang.tw/images/avatar.webp', desc: '一個高中生)',     socials: [{ type: 'web', url: 'https://yimang.tw' }] },
-    { name: 'Robin',        url: 'https://robin-tw.me',                        img: 'https://robin-tw.me/avatar.jpg', desc: '花束を',                socials: [{ type: 'git', url: 'https://github.com/cxk228922' }] },
+    { name: 'Robin',        url: 'https://robin.nycu.cc/',                    img: 'https://robin.nycu.cc/avatar.jpg', desc: '花束を',                socials: [{ type: 'git', url: 'https://github.com/cxk228922' }] },
     { name: '蜜蜂機器人',   url: 'https://www.facebook.com/share/1DmaG6SzYw/?mibextid=wwXIfr', img: 'images/bee_robot.jpg', desc: '電神好電 都不說話', socials: [{ type: 'ig', url: 'https://www.facebook.com/share/1DmaG6SzYw/?mibextid=wwXIfr' }] },
     { name: 's0323010',     url: 'https://devs0323010.github.io/',             img: 'https://avatars.githubusercontent.com/u/147250604?s=400', desc: '懂音樂的軟體工程師 | 個網爛爛的不想修', socials: [{ type: 'git', url: 'https://github.com/DevS0323010' }] },
     { name: 'Aaron',        url: 'https://ronkao.tw/',                         img: 'https://ronkao.tw/favicon.jpg', desc: '依舊沒有學校的我 嗚嗚嗚', socials: [{ type: 'git', url: 'https://github.com/ronkaotw' }] },
     { name: 'Brian Duan',   url: 'https://www.justaslime.dev/',                img: 'https://avatars.githubusercontent.com/u/56882049?v=4&size=400', desc: '一般路過史萊姆', socials: [{ type: 'git', url: 'https://github.com/iceice666' }, { type: 'git', url: 'https://code.justaslime.dev/explore/repos' }] },
     { name: '康康',         url: 'https://www.justaslime.dev/',                img: 'images/dd.webp',            desc: '一隻不會飛的章魚研究生', socials: [{ type: 'web', url: 'https://www.hhk.one/' }] },
     { name: 'Lyscnf23',     url: 'https://yeyue1004.github.io/',               img: 'https://raw.githubusercontent.com/YeYue1004/images/main/avatar.jpg', desc: ' 努力學習中…', socials: [{ type: 'web', url: 'https://yeyue1004.github.io/' }] },
-    { name: 'Flashingtw',     url: 'https://flashing.tw/about',img: 'https://flashing.tw/_astro/avatar.W72oLvvK_Z5G83v.avif', desc: '喜歡研究演算法 熱愛程式的普通高中生', socials: [{ type: 'github', url: 'https://github.com/Flashingtw' },{ type: 'ig', url: 'https://www.instagram.com/dacsc_flash.zcx/' }] },
+    { name: 'Flashingtw',     url: 'https://flashing.tw/about',img: 'https://flashing.tw/assets/avatar.png', desc: '喜歡研究演算法 熱愛程式的普通高中生', socials: [{ type: 'github', url: 'https://github.com/Flashingtw' },{ type: 'ig', url: 'https://www.instagram.com/dacsc_flash.zcx/' }] },
     { name: 'shrimp2845',   url: 'https://shrimp2845-tw.github.io/',             img: 'https://shrimp2845-tw.github.io/images/avatar2.png', desc: 'ohhi?', socials: [{ type: 'github', url: 'https://github.com/shrimp2845-tw' }] },
-    { name: '草貓',   url: 'https://bryan0324.github.io/', img: 'https://bryan0324.github.io/grass_cat.png', desc: '草貓', socials: [{}] },
-    { name: 'Vessel',   url: 'https://sleepomen.github.io',             img: ':https://sleepomen.github.io/images/pochi.webp', desc: '文組小廢物', socials: [{ type: '(額外連結類型 :web or github or ig or git)', url: '額外連結' }] },
+    { name: '草貓',   url: 'https://bryan0324.github.io/', img: 'https://bryan0324.github.io/grass_cat.png', desc: '草貓', socials: [{ type: 'web', url: 'https://bryan0324.github.io/' }] },
+    { name: 'Vessel',   url: 'https://sleepomen.github.io',             img: 'https://sleepomen.github.io/images/pochi.webp', desc: '文組小廢物', socials: [{ type: 'web', url: 'https://sleepomen.github.io' }] },
+    { name: 'Auron',   url: 'https://4ur0n.github.io',             img: 'https://4ur0n.github.io/avatar/avatar.webp', desc: '特選末路的廢物 :owhyy:', socials: [{ type: 'web', url: 'https://4ur0n.github.io' }] },
+    
     { name: '匿名的貓貓',   url: 'https://qwo877.github.io/me/XD',             img: 'images/image14841987481.png', desc: '上面的都是電神 電爆我qwo', socials: [{ type: 'web', url: 'https://qwo877.github.io/me/XD' }] }
   ];
 
@@ -95,7 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
       card.className = 'friend-card spot reveal';
       card.setAttribute('role', 'listitem');
 
-      const socialLinks = friend.socials.map(s => {
+      // 只收 http(s) 網址，範本沒填完的（空物件、'額外連結'）直接略過，不產生壞按鈕
+      const socialLinks = friend.socials.filter(s => s && /^https?:\/\//i.test(s.url)).map(s => {
         const type = iconType(s);
         return `<a class="${type}" href="${encodeURI(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(friend.name)} 的 ${LABELS[type]}" title="${LABELS[type]}">${ICONS[type]}</a>`;
       }).join('');
