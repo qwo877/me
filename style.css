@@ -146,7 +146,7 @@
 /* 快速入口 */
 .quick-links {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--sp-sm);
   width: min(100%, 54rem);
   margin-top: var(--sp-sm);
@@ -270,6 +270,8 @@
 
 @media (max-width: 1150px) {
   .quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 五格排兩欄會落單一格，讓它橫跨整排 */
+  .quick:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 @media (max-width: 768px) {

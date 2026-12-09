@@ -17,7 +17,7 @@
        這裡只收錄目錄網址 /me/ 當作正式版本，故意不列 home.html。 -->
   <url>
     <loc>https://qwo877.github.io/me/</loc>
-    <lastmod>2026-09-26T21:36:59+08:00</lastmod>
+    <lastmod>2026-12-09T20:30:00+08:00</lastmod>
   </url>
 
   <!-- 關於我 -->
@@ -44,10 +44,31 @@
     <lastmod>2026-09-26T21:37:17+08:00</lastmod>
   </url>
 
+  <!-- 經歷（北斗七星，七段經歷都寫在 HTML 裡，爬蟲不用跑動畫也讀得到） -->
+  <url>
+    <loc>https://qwo877.github.io/me/experience.html</loc>
+    <lastmod>2026-12-09T19:59:00+08:00</lastmod>
+  </url>
+
   <!-- ── 文章內頁 ────────────────────────────────────
        只收錄 articles/ 底下真的有 .md 檔的文章。
        manifest.json 裡的 id=1、id=2 是「廣告位招租」佔位項目，
        沒有對應檔案、開起來是錯誤頁，因此不列入。 -->
+
+  <url>
+    <loc>https://qwo877.github.io/me/article.html?id=PW</loc>
+    <lastmod>2026-12-09T20:30:00+08:00</lastmod>
+  </url>
+
+  <url>
+    <loc>https://qwo877.github.io/me/article.html?id=AM1</loc>
+    <lastmod>2026-10-25T17:04:36+08:00</lastmod>
+  </url>
+
+  <url>
+    <loc>https://qwo877.github.io/me/article.html?id=XJP4</loc>
+    <lastmod>2026-09-27T23:58:40+08:00</lastmod>
+  </url>
 
   <url>
     <loc>https://qwo877.github.io/me/article.html?id=AI0</loc>
@@ -58,16 +79,5 @@
     <loc>https://qwo877.github.io/me/article.html?id=wk4vm03</loc>
     <lastmod>2026-04-15T10:43:06+08:00</lastmod>
   </url>
-
-  <!-- ── 尚未收錄 ────────────────────────────────────
-       experience.html（經歷）本身是完整可用的頁面，但導覽列刻意不連過去，
-       點「經歷」只會跳出「網頁維護中」的提示，看起來是還沒想公開。
-       要讓它被搜尋引擎收錄的話，把下面這段取消註解即可。
-
-  <url>
-    <loc>https://qwo877.github.io/me/experience.html</loc>
-    <lastmod>2026-07-13T14:31:26+08:00</lastmod>
-  </url>
-  -->
 
 </urlset>

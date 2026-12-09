@@ -1,0 +1,64 @@
+# robots.txt — 匿名用戶9487 個人網站
+# 站點：https://qwo877.github.io/me/
+#
+# ⚠ 部署位置很重要
+#   robots.txt 只有放在「網域根目錄」爬蟲才會讀，也就是：
+#       https://qwo877.github.io/robots.txt
+#   這份檔案跟著本 repo 部署後會落在 https://qwo877.github.io/me/robots.txt，
+#   位在子路徑，所有爬蟲都會直接忽略它。
+#   要真的生效，請把這份內容放到 qwo877.github.io 那個 repo 的根目錄
+#   （目前該 repo 還不存在，https://qwo877.github.io/ 回 404）。
+#
+#   下面的路徑都是「從網域根目錄算起」的絕對路徑，所以帶 /me 前綴是正確的。
+#   之後若改用自訂網域、網站直接放在根目錄，記得把所有 /me 前綴拿掉。
+
+User-agent: *
+Allow: /
+
+# ── 不需要被索引的頁面 ──────────────────────────────
+# 開發者工具彩蛋的轉址頁（會跳去 YouTube，沒有內容價值）
+Disallow: /me/XD.html
+# 早期殘留的測試頁
+Disallow: /me/images/1.html
+
+# manifest.json 裡有列、但沒有對應 .md 檔的佔位文章，
+# 點進去只會看到「文章載入失敗」，別讓爬蟲浪費時間。
+# 更根本的做法是直接把這兩筆從 manifest.json 移掉。
+Disallow: /me/article.html?id=1
+Disallow: /me/article.html?id=2
+
+# ── 以下務必保持可抓取 ─────────────────────────────
+# 本站文章是純前端算繪：article.js 會先抓 manifest.json 拿標題／日期，
+# 再抓 articles/*.md 把內文 render 出來。
+# 這兩者只要被擋掉，Googlebot 算繪出來的文章頁就是一片空白，
+# 等於整個論壇的內容都不會被索引。千萬不要 Disallow 它們。
+Allow: /me/manifest.json
+Allow: /me/articles/
+
+# CSS / JS 同理，擋掉會讓 Google 判斷版面與行動裝置友善度失準
+Allow: /me/*.css
+Allow: /me/*.js
+
+# 圖片開放索引（Google 圖片搜尋）
+Allow: /me/images/
+
+# ── 想擋 AI 訓練爬蟲再取消註解 ──────────────────────
+# 注意：只要替某個 bot 開了獨立區塊，牠就「完全不看」上面 User-agent: * 那段，
+# 所以每個區塊都必須自己寫完整規則，不會繼承。
+#
+# User-agent: GPTBot
+# Disallow: /
+#
+# User-agent: ClaudeBot
+# Disallow: /
+#
+# User-agent: CCBot
+# Disallow: /
+#
+# User-agent: Google-Extended
+# Disallow: /
+#
+# User-agent: PerplexityBot
+# Disallow: /
+
+Sitemap: https://qwo877.github.io/me/sitemap.xml

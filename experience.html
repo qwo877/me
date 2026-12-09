@@ -4,98 +4,734 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>經歷 — 匿名用戶9487</title>
-  <meta name="description" content="匿名用戶9487 的經歷頁面。" />
+  <meta name="description" content="匿名用戶9487（qwo877）的經歷" />
   <meta name="author" content="qwo877" />
   <meta name="theme-color" content="#0d2d52" />
+  <link rel="canonical" href="https://qwo877.github.io/me/experience.html" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="匿名用戶9487" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:url" content="https://qwo877.github.io/me/experience.html" />
   <meta property="og:title" content="經歷 — 匿名用戶9487" />
-  <meta property="og:description" content="匿名用戶9487 的經歷頁面。" />
-  <meta property="og:image" content="images/image14841987481.png" />
+  <meta property="og:description" content="日隨星移，星斗運于央" />
+  <meta property="og:image" content="https://qwo877.github.io/me/images/image14841987481.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <script>document.documentElement.classList.add('js');</script>
 
   <link id="dynamic-favicon" rel="icon" href="images/1276100847951941776.png">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="style-e.css">
   <link rel="preload" as="image" href="images/星.webp" />
 
   <script src="common.js" defer></script>
+  <script src="fx.js" defer></script>
   <script src="script-e.js" defer></script>
+  <script src="script-e-gua.js" defer></script>
 </head>
-<body>
+<body data-sky="off">
   <div id="navbar-mount"></div>
 
-  <main class="scene" id="scene" role="button" tabindex="0" aria-label="點擊進入經歷">
-    <!-- 縮放層 -->
-    <div class="scene-bg" id="bg">
-      <img class="scene-img" src="images/星.webp" alt="星空山景：北斗七星" decoding="async" />
-
-      <!-- viewBox 對應圖片原生像素 3072×2048；座標直接取自圖片亮點，精準對齊 -->
-      <svg class="overlay" id="overlay" viewBox="0 0 3072 2048"
-           preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <defs>
-          <!--圓形柔光核心-->
-          <radialGradient id="gCore" cx="50%" cy="50%" r="50%">
-            <stop offset="0%"   stop-color="#ffffff" stop-opacity="1" />
-            <stop offset="22%"  stop-color="#eaf2ff" stop-opacity=".95" />
-            <stop offset="50%"  stop-color="#bcd3ff" stop-opacity=".5" />
-            <stop offset="78%"  stop-color="#9fc0ff" stop-opacity=".18" />
-            <stop offset="100%" stop-color="#9fc0ff" stop-opacity="0" />
-          </radialGradient>
-          <!--垂直光芒-->
-          <linearGradient id="gV" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"   stop-color="#cfe0ff" stop-opacity="0" />
-            <stop offset="50%"  stop-color="#ffffff" stop-opacity="1" />
-            <stop offset="100%" stop-color="#cfe0ff" stop-opacity="0" />
-          </linearGradient>
-          <!--水平光芒-->
-          <linearGradient id="gH" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%"   stop-color="#cfe0ff" stop-opacity="0" />
-            <stop offset="50%"  stop-color="#ffffff" stop-opacity="1" />
-            <stop offset="100%" stop-color="#cfe0ff" stop-opacity="0" />
-          </linearGradient>
-          <!--星-->
-          <g id="starShape">
-            <circle cx="0" cy="0" r="100" fill="url(#gCore)" />
-            <path d="M 0 -110 Q 0 0 20 0 Q 0 0 0 110 Q 0 0 -20 0 Q 0 0 0 -110 Z" fill="url(#gV)" />
-            <path d="M -110 0 Q 0 0 0 20 Q 0 0 110 0 Q 0 0 0 -20 Q 0 0 -110 0 Z" fill="url(#gH)" />
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gSpike" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#bcd3ff" stop-opacity="0" />
+        <stop offset="22%"  stop-color="#d6e4ff" stop-opacity=".55" />
+        <stop offset="40%"  stop-color="#f2f7ff" stop-opacity=".9" />
+        <stop offset="50%"  stop-color="#ffffff" stop-opacity="1" />
+        <stop offset="60%"  stop-color="#f2f7ff" stop-opacity=".9" />
+        <stop offset="78%"  stop-color="#d6e4ff" stop-opacity=".55" />
+        <stop offset="100%" stop-color="#bcd3ff" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="gSpikeGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#f1c27d" stop-opacity="0" />
+        <stop offset="22%"  stop-color="#f6d6a6" stop-opacity=".65" />
+        <stop offset="40%"  stop-color="#ffecc8" stop-opacity=".95" />
+        <stop offset="50%"  stop-color="#fffaf0" stop-opacity="1" />
+        <stop offset="60%"  stop-color="#ffecc8" stop-opacity=".95" />
+        <stop offset="78%"  stop-color="#f6d6a6" stop-opacity=".65" />
+        <stop offset="100%" stop-color="#f1c27d" stop-opacity="0" />
+      </linearGradient>
+      <radialGradient id="gHalo">
+        <stop offset="0%"   stop-color="#eef4ff" stop-opacity=".85" />
+        <stop offset="22%"  stop-color="#cfe0ff" stop-opacity=".42" />
+        <stop offset="48%"  stop-color="#a9c6ff" stop-opacity=".14" />
+        <stop offset="100%" stop-color="#9fc0ff" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="gHaloGold">
+        <stop offset="0%"   stop-color="#fff0d6" stop-opacity=".95" />
+        <stop offset="22%"  stop-color="#f6d6a6" stop-opacity=".55" />
+        <stop offset="48%"  stop-color="#f1c27d" stop-opacity=".2" />
+        <stop offset="100%" stop-color="#e3aa47" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="gDot">
+        <stop offset="0%"   stop-color="#ffffff" stop-opacity="1" />
+        <stop offset="50%"  stop-color="#ffffff" stop-opacity="1" />
+        <stop offset="72%"  stop-color="#eaf2ff" stop-opacity=".55" />
+        <stop offset="100%" stop-color="#cfe0ff" stop-opacity="0" />
+      </radialGradient>
+      <g id="starShape">
+        <circle class="sg-halo" r="58" fill="url(#gHalo)" />
+        <g class="sg-body">
+          <g class="sg-spikes" fill="url(#gSpike)">
+            <path d="M0 -96 C1.5 -34 3 -10 7 0 C3 10 1.5 34 0 96 C-1.5 34 -3 10 -7 0 C-3 -10 -1.5 -34 0 -96 Z" />
+            <path transform="rotate(90) scale(1 .88)" d="M0 -96 C1.5 -34 3 -10 7 0 C3 10 1.5 34 0 96 C-1.5 34 -3 10 -7 0 C-3 -10 -1.5 -34 0 -96 Z" />
           </g>
-        </defs>
+          <g class="sg-glints" fill="url(#gSpike)" opacity=".55">
+            <path transform="rotate(45)"  d="M0 -34 C.6 -11 1.2 -3 3 0 C1.2 3 .6 11 0 34 C-.6 11 -1.2 3 -3 0 C-1.2 -3 -.6 -11 0 -34 Z" />
+            <path transform="rotate(-45)" d="M0 -34 C.6 -11 1.2 -3 3 0 C1.2 3 .6 11 0 34 C-.6 11 -1.2 3 -3 0 C-1.2 -3 -.6 -11 0 -34 Z" />
+          </g>
+          <circle class="sg-core" r="18" fill="url(#gDot)" />
+        </g>
+      </g>
+    </defs>
+  </svg>
 
-        <path class="lines" id="lines" pathLength="100"
-              d="M 1123 345 L 1262 397 L 1389 448 L 1489 501 L 1623 469 L 1618 565 L 1523 585 L 1489 501" />
+  <main class="exp-page">
+    <section class="scene" id="scene" role="button" tabindex="0" aria-label="進入經歷：放大北斗七星">
+      <!-- 縮放層 -->
+      <div class="scene-bg" id="bg">
+        <img class="scene-img" src="images/星.webp" width="3072" height="2048" alt="星空山景：北斗七星" decoding="async" fetchpriority="high" />
 
-        <!-- 每顆星的配置 -->
-        <use class="star" href="#starShape" transform="translate(1123 345) scale(1.00)" style="--d:0s;    filter:saturate(1.6) hue-rotate(8deg) brightness(1.10)" />
-        <use class="star" href="#starShape" transform="translate(1262 397) scale(0.62)" style="--d:-2.4s; filter:saturate(1.2) brightness(0.95)" />
-        <use class="star" href="#starShape" transform="translate(1389 448) scale(0.90)" style="--d:-1.2s; filter:sepia(.45) saturate(1.8) brightness(1.05)" />
-        <use class="star" href="#starShape" transform="translate(1489 501) scale(0.60)" style="--d:-3.6s; filter:saturate(1.5) hue-rotate(14deg) brightness(0.85)" />
-        <use class="star" href="#starShape" transform="translate(1623 469) scale(0.70)" style="--d:-0.8s; filter:sepia(.6) saturate(2) brightness(1.08)" />
-        <use class="star" href="#starShape" transform="translate(1618 565) scale(1.00)" style="--d:-3.0s; filter:saturate(1.4) hue-rotate(6deg)" />
-        <use class="star" href="#starShape" transform="translate(1523 585) scale(0.95)" style="--d:-1.8s; filter:sepia(.3) saturate(1.5) brightness(0.98)" />
-      </svg>
-    </div>
+        <svg class="overlay" id="overlay" viewBox="0 0 3072 2048"
+             preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path class="lines" id="lines" pathLength="100"
+                d="M 1123 345 L 1262 397 L 1389 448 L 1489 501 L 1623 469 L 1618 565 L 1523 585 L 1489 501" />
 
-    <div class="enter-hint" id="enterHint">點擊任意處 · 進入經歷</div>
+          <use class="star" href="#starShape" transform="translate(1123 345) scale(1.00)" style="--d:0s" />
+          <use class="star" href="#starShape" transform="translate(1262 397) scale(0.62)" style="--d:-2.4s" />
+          <use class="star" href="#starShape" transform="translate(1389 448) scale(0.90)" style="--d:-1.2s" />
+          <use class="star" href="#starShape" transform="translate(1489 501) scale(0.60)" style="--d:-3.6s" />
+          <use class="star" href="#starShape" transform="translate(1623 469) scale(0.70)" style="--d:-0.8s" />
+          <use class="star" href="#starShape" transform="translate(1618 565) scale(1.00)" style="--d:-3.0s" />
+          <use class="star" href="#starShape" transform="translate(1523 585) scale(0.95)" style="--d:-1.8s" />
+        </svg>
+      </div>
 
-    <!-- 抵達層：七星.webp 星空 + 沿用進場的七星發光 + 返回鈕（無導覽列） -->
-    <section class="next" id="next" aria-hidden="true">
-      <img class="next-img" src="images/七星.webp" alt="七星夜空" decoding="async" />
+      <p class="enter-hint" id="enterHint">點擊任意處 · 進入經歷</p>
+    </section>
 
-      <!-- 沿用進場同一套座標(viewBox 3072×2048)與 #starShape / 漸變定義 -->
-      <svg class="overlay next-overlay" viewBox="0 0 3072 2048"
-           preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <path class="lines" pathLength="100"
-              d="M 1123 345 L 1262 397 L 1389 448 L 1489 501 L 1623 469 L 1618 565 L 1523 585 L 1489 501" />
+    <section class="sky" id="sky" data-view="overview" aria-labelledby="expTitle">
+      <img class="sky-img" src="images/七星.webp" width="1536" height="1024" alt="" decoding="async" fetchpriority="low" />
+      <div class="sky-qi" id="skyQi" aria-hidden="true"><i class="is-up"></i><i class="is-low"></i></div>
 
-        <use class="star" href="#starShape" transform="translate(1123 345) scale(1.00)" style="--d:0s;    filter:saturate(1.6) hue-rotate(8deg) brightness(1.10)" />
-        <use class="star" href="#starShape" transform="translate(1262 397) scale(0.62)" style="--d:-2.4s; filter:saturate(1.2) brightness(0.95)" />
-        <use class="star" href="#starShape" transform="translate(1389 448) scale(0.90)" style="--d:-1.2s; filter:sepia(.45) saturate(1.8) brightness(1.05)" />
-        <use class="star" href="#starShape" transform="translate(1489 501) scale(0.60)" style="--d:-3.6s; filter:saturate(1.5) hue-rotate(14deg) brightness(0.85)" />
-        <use class="star" href="#starShape" transform="translate(1623 469) scale(0.70)" style="--d:-0.8s; filter:sepia(.6) saturate(2) brightness(1.08)" />
-        <use class="star" href="#starShape" transform="translate(1618 565) scale(1.00)" style="--d:-3.0s; filter:saturate(1.4) hue-rotate(6deg)" />
-        <use class="star" href="#starShape" transform="translate(1523 585) scale(0.95)" style="--d:-1.8s; filter:sepia(.3) saturate(1.5) brightness(0.98)" />
-      </svg>
+      <div class="sky-stage" id="skyStage" aria-hidden="true">
+        <svg class="sky-svg" id="skySvg">
+          <path class="sky-line" id="skyLine" pathLength="100" />
+          <path class="sky-progress" id="skyProgress" />
+        </svg>
+      </div>
 
       <button class="back-btn" id="backBtn" type="button">← 返回</button>
+
+      <div class="exp-panel glass" id="expPanel">
+        <header class="exp-panel-head">
+          <div class="exp-head">
+            <h1 class="exp-h1" id="expTitle" tabindex="-1">經歷</h1>
+            <code class="exp-cmd">$ history</code>
+          </div>
+          <div class="exp-crumbs" data-show="detail">
+            <button class="exp-home" id="expHome" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              總覽
+            </button>
+            <span class="exp-count" id="expCount"></span>
+            <span class="exp-starname" id="expStar"></span>
+          </div>
+        </header>
+
+        <div class="exp-scroll" id="expScroll">
+          <div class="exp-overview" data-show="overview">
+            <figure class="exp-epigraph">
+              <blockquote><p>斗為帝車，運于中央，臨制四鄉。分陰陽，建四時，均五行，移節度，定諸紀，皆繫於斗。</p></blockquote>
+              <figcaption>《史記·天官書》</figcaption>
+            </figure>
+            <ol class="exp-index" id="expIndex"></ol>
+          </div>
+
+          <ol class="exp-list" id="expList">
+            <li class="exp" id="exp-elem" data-star="天樞" data-taoist="貪狼" data-short="國小">
+              <article class="exp-card" aria-labelledby="exp-elem-t">
+                <p class="exp-meta"><span class="exp-time">2014 – 2020</span><span class="exp-realm">五有一</span></p>
+                <h2 class="exp-title" id="exp-elem-t" tabindex="-1">國小時期</h2>
+                <p class="exp-sub">林口區麗林國小</p>
+                <aside class="exp-lore" aria-label="星語">
+                  <p class="lore-name">北斗天樞 · 陽明貪狼</p>
+                  <p class="lore-text">北斗七星自天樞而起。貪狼主好奇與欲望，什麼都想碰一下正應我於國小時期的探索欲。</p>
+                </aside>
+                <figure class="exp-gua" data-gua="蒙">
+                  <figcaption class="gua-text">
+                    <blockquote class="gua-quote"><p>匪我求童蒙，童蒙求我。</p><cite class="gua-src">《周易·蒙卦》</cite></blockquote>
+                    <p class="gua-why">山下出泉，水才剛冒頭。不是誰追著教，是自己跑去把整間圖書館翻完。</p>
+                  </figcaption>
+                </figure>
+                <ol class="tl">
+                  <li class="tl-item">
+                    <p class="tl-date">2017</p>
+                    <h3 class="tl-title">於電腦課中初次接觸資訊領域</h3>
+                    <p class="exp-text">自此時期時便埋下了對未來的憧憬。</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2014-2020</p>
+                    <h3 class="tl-title">閱讀與探索</h3>
+                    <p class="exp-text">自國小一年級時便對閱讀與探索充滿熱情，幾近翻遍整個國小圖書館，也在這個時期為未來在幾乎每個方向的基礎能力發展奠定了基礎。</p>
+                    <p class="exp-text">在此時期閱讀量達到約5000本書</p>
+                  </li>
+                </ol>
+              </article>
+            </li>
+
+            <li class="exp" id="exp-junior" data-star="天璇" data-taoist="巨門" data-short="國中">
+              <article class="exp-card" aria-labelledby="exp-junior-t">
+                <p class="exp-meta"><span class="exp-time">2020 – 2023</span><span class="exp-realm">三</span></p>
+                <h2 class="exp-title" id="exp-junior-t" tabindex="-1">國中時期</h2>
+                <p class="exp-sub">新北市立佳林國中</p>
+                <aside class="exp-lore" aria-label="星語">
+                  <p class="lore-name">北斗天璇 · 巨門</p>
+                  <p class="lore-text">天璇、天璣、玉衡的名字，源自「璇璣玉衡」。紫微斗數裡巨門主口舌與鑽研，國中，也是我真正開始學習的時期。</p>
+                </aside>
+                <figure class="exp-gua" data-gua="需">
+                  <figcaption class="gua-text">
+                    <blockquote class="gua-quote"><p>物稚不可不養也，故受之以需。</p><cite class="gua-src">《周易·序卦》</cite></blockquote>
+                    <p class="gua-why">六十四卦裡，蒙的下一卦就是需。小時候亂翻吞下去的東西，到這裡才開始慢慢消化。</p>
+                  </figcaption>
+                </figure>
+                <ol class="tl">
+                  <li class="tl-item">
+                    <p class="tl-date">2021 - 2022</p>
+                    <h3 class="tl-title">於技藝教育創客社學習</h3>
+                    <p class="exp-text">也是我開始真正意義上電資領域的時期。</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2023</p>
+                    <h3 class="tl-title">百閱</h3>
+                    <p class="exp-text">在此時期我的閱讀量達到了驚人的萬本，算是一個人生成就吧。</p>
+                    <p class="exp-text">在國小至國中時期，我一直在閱讀與探索的道路上前進，什麼書都愛看，這或許也是後來我希望走向跨領域與不分系的原因吧。</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2023</p>
+                    <h3 class="tl-title">會考</h3>
+                    <p class="exp-text">一直到國三上之前我都稱不上真正的學生，在學業上混的很，然時至國三當大家都在準備會考時，許是意識到自己需要為了自己的人生負責，又或是突然開智，還說是被周遭環境引響</p>
+                    <p class="exp-text">我才開始認真的讀書，所幸亡羊補牢，為時不晚，在最後的半年中我將我的成績幾近翻倍</p>
+                    <p class="exp-text">而在志願選填時我認為我已有明確的志向，最終選填了大安高工的資訊科與綜合高中。</p>
+                  </li>                  
+                </ol>
+              </article>
+            </li>
+
+            <li class="exp" id="exp-hs1" data-star="天璣" data-taoist="祿存" data-short="高一">
+              <article class="exp-card" aria-labelledby="exp-hs1-t">
+                <p class="exp-meta"><span class="exp-time">2023 – 2024</span><span class="exp-realm">一</span></p>
+                <h2 class="exp-title" id="exp-hs1-t" tabindex="-1">高一</h2>
+                <p class="exp-sub">台北市立大安高工 · 綜合高中</p>
+                <aside class="exp-lore" aria-label="星語">
+                  <p class="lore-name">北斗第三 · 真人祿存</p>
+                  <p class="lore-text">祿存主積累與守成，是一點一點存起來的星。高一，把底子一格一格存進去。</p>
+                </aside>
+                <figure class="exp-gua" data-gua="小畜">
+                  <figcaption class="gua-text">
+                    <blockquote class="gua-quote"><p>密雲不雨，自我西郊。</p><cite class="gua-src">《周易·小畜卦》</cite></blockquote>
+                    <p class="gua-why">雲一直在積，雨還沒下。底子先存著，還沒到用得上的時候。</p>
+                  </figcaption>
+                </figure>
+                <ol class="tl">
+                  <li class="tl-item" id="tl-daan">
+                    <p class="tl-date">2023.09</p>
+                    <h3 class="tl-title">進入台北市立大安高工</h3>
+                    <p class="exp-text">綜合高中未分組，此時期主要學習普高課程，同時也因為是綜高而有機會接觸到不同的領域。</p>
+                    <p class="exp-log"><span class="lv lv-warn">WARN</span>學科上一直被電</p>
+                    <p class="exp-text">可惜的是，在綜高分組時再次未能如願進入資訊組。</p>
+                  </li>
+                  <li class="tl-item">
+                    <!-- 待補：高一下實際學了什麼（第一個語言、第一個寫出來的東西、用什麼資源學），補完可以在這筆最後加一排 exp-tags -->
+                    <p class="tl-date">2024</p>
+                    <h3 class="tl-title">開始自學資訊</h3>
+                    <p class="exp-text">自高一下開始因為未能如願進入資訊組，只好自己從頭摸。</p>
+                    <p class="exp-text">在最一開始的摸索時期因為缺乏指導，走了不少彎路，但也因此摸索了幾乎整個資訊領域中的大方向，卻也讓我今天能夠具備各個領域的基礎技能。</p>
+                    <!-- 高一時的自學經歷以及成果（初稿，取自備審自傳） -->
+                    <p class="exp-text">真的開始之後才發現，最難的不是寫程式，而是沒有地圖：資源很多，卻不知道下一步該學什麼，常常跳過基礎就往前衝；英文文件讀得吃力、數學跟不上，卡住了也沒人能問。</p>
+                    <p class="exp-text">後來慢慢摸出一套自己的方法：把大問題拆小，看不懂就回頭補基礎，再用實作驗證自己是不是真的懂。比起「答案是什麼」，我開始更在意「我會不會」，這個習慣後來一路陪我從網頁、競賽程式走到硬體與 AI。</p>
+                  </li>
+                </ol>
+              </article>
+            </li>
+
+            <li class="exp" id="exp-hs2" data-star="天權" data-taoist="文曲" data-short="高二">
+              <article class="exp-card" aria-labelledby="exp-hs2-t">
+                <p class="exp-meta"><span class="exp-time">2024 – 2025</span><span class="exp-realm">一</span></p>
+                <h2 class="exp-title" id="exp-hs2-t" tabindex="-1">高二</h2>
+                <p class="exp-sub">台北市立大安高工 · 綜合高中（控制組）</p>
+                <aside class="exp-lore" aria-label="星語">
+                  <p class="lore-name">北斗第四 · 玄冥文曲</p>
+                  <p class="lore-text">天權是北斗七星裡最暗的一顆，卻是文曲星，主學問與才藝。最暗的那段時間，開始自己找光。</p>
+                </aside>
+                <figure class="exp-gua" data-gua="明夷">
+                  <figcaption class="gua-text">
+                    <blockquote class="gua-quote"><p>明入地中，明夷。君子以蒞眾，用晦而明。</p><cite class="gua-src">《周易·明夷·象》</cite></blockquote>
+                    <p class="gua-why">太陽沉進地底，光還在，只是看不見。用晦而明：在暗的地方自己點燈。</p>
+                  </figcaption>
+                </figure>
+                <ol class="tl">
+                  <li class="tl-item" id="tl-control">
+                    <p class="tl-date">2024.09</p>
+                    <h3 class="tl-title">分進綜高控制組</h3>
+                    <p class="exp-text">分到電機技術學程的控制組。原本以為跟資訊沒什麼關係，結果學電子、學控制學下來，才發現電機、電子、資訊、控制根本環環相扣，總算懂了什麼叫「四大電科不分家」。這些看似「非預期」的課，反而讓我對軟硬整合看得更完整。</p>
+                    <p class="exp-text">11 月拿到工業電子丙級技術士證照。</p>
+                    <p class="exp-label">控制組學到的技能</p>
+                    <ul class="exp-tags"><li>PLC</li><li>微處理機</li><li>電銲</li><li>電腦裝修</li></ul>
+                    <ul class="exp-links">
+                      <li><a class="exp-link" href="about.html">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                        <span class="exp-link-text">關於我</span>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </a></li>
+                    </ul>
+                  </li>
+                  <li class="tl-item" id="tl-self">
+                    <p class="tl-date">2024 – 2025</p>
+                    <h3 class="tl-title">從程式語言寫到網頁和軟體</h3>
+                    <p class="exp-text">從 Python 和 C++ 寫起，高二寒假開始碰前端，2025 年 3 月建了這個網站的 repo：第一版只有一頁、四張卡片，標題叫 owo。為了後端又學了 Flask 和 MySQL，也因為摸了 Linux，伺服器可以自己架。暑假，網站從一頁長成了多頁。</p>
+                    <p class="exp-text">學網頁的過程中又意外掉進軟體開發：用 Qt 寫了矩陣計算器，用 C# 和 pygame 做小糞 game，還養了一隻 Discord 機器人「一隻笨貓AI」。</p>
+                    <ul class="exp-tags"><li>Python</li><li>C++</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Flask</li><li>MySQL</li><li>Linux</li><li>Qt</li><li>C#</li><li>pygame</li></ul>
+                    <ul class="exp-links">
+                      <li><a class="exp-link" href="Skill.html">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6.1 7.8l4.8 8.4M17.9 7.8l-4.8 8.4"/></svg>
+                        <span class="exp-link-text">技能樹</span>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </a></li>
+                      <li><a class="exp-link" href="article.html?id=PW">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12.5h5"/></svg>
+                        <span class="exp-link-text">個人網站開發心得</span>
+                        <small>2026.11.26</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </a></li>
+                    </ul>
+                  </li>
+                  <li class="tl-item" id="tl-apcs">
+                    <p class="tl-date">2025.01</p>
+                    <h3 class="tl-title">APCS 觀念 4 級、實作 3 級</h3>
+                    <p class="exp-text">第一次考 APCS 並不順利，考完才發現自己有一堆沒注意到的問題。之後開始不停刷題，中間寫了 APCSS 第 9～17 次模擬測驗，花了幾個月把歷屆試題全部寫完，這次終於考出成果。</p>
+                  </li>
+                  <li class="tl-item" id="tl-ai">
+                    <p class="tl-date">2025 寒假</p>
+                    <h3 class="tl-title">第一次親手訓練模型</h3>
+                    <p class="exp-text">國中生成式 AI 剛爆發時就在玩大型語言模型，但那時只覺得 AI 很神奇、很好用，僅此而已。</p>
+                    <p class="exp-text">高二寒假一次偶然的機會，第一次自己處理資料、訓練模型，看著它從亂猜慢慢抓到資料裡的規律。那一刻才明白，AI 不是魔法，而是程式、數學、資料和設計交織出來的結果。想做的事，也從「使用 AI」變成「弄懂 AI 為什麼做得到」。</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2025.03</p>
+                    <h3 class="tl-title">TOI 初選：第一場正式程式競賽</h3>
+                    <p class="exp-log"><span class="lv lv-warn">WARN</span>成績慘不忍睹</p>
+                    <p class="exp-text">不過也不是白考：賽前學會了怎麼有系統地準備，賽場上練到在時間壓力下拆題、先拿好拿的分、快速除錯；賽後把錯題分類、重寫寫爛的解法，把演算法和資料結構的洞補起來，第一次體會到「實戰、檢驗、學習」有多重要。</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2025 春</p>
+                    <h3 class="tl-title">產學合作課程：AI 創意思考與設計實務</h3>
+                    <p class="exp-text">老師推薦去上的。學了 n8n、用 AI 做自動化控制、提示詞工程，還有 AI 的理論與應用，對當時自學 AI 的實作和應用幫助很大。</p>
+                    <ul class="exp-tags"><li>n8n</li><li>AI 自動化</li><li>提示詞工程</li></ul>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2025.05</p>
+                    <h3 class="tl-title">Python 數據精英挑戰暨高中程式設計競賽 · 高中組特優</h3>
+                    <p class="tl-sub">龍華科大資管系主辦</p>
+                  </li>
+                  <li class="tl-item" id="tl-ai-projects">
+                    <p class="tl-date">2025</p>
+                    <h3 class="tl-title">第一批 AI 專案</h3>
+                    <p class="exp-text">開始有系統地自學機器學習、深度學習、資料前處理和模型設計，邊學邊做：練 PyTorch 時做了判斷影像明暗與色調的「明暗色系感知機」；在 CNN 裡加上 SE 模組，比較它在 CIFAR-10 上的表現；從零實作 Transformer 做英翻中，第一次真正搞懂 self-attention 在算什麼；也在一次校外營隊裡，用 1D-CNN 做心律異常辨識。</p>
+                    <p class="exp-text">做 SE 那次第一次體會到：模型設計背後的動機，比單純調參重要得多。</p>
+                    <p class="exp-note">這時寫的心電圖分類，準確率有 98%。一年後重構才發現那是資料洩漏，下一顆星會再遇到它。</p>
+                    <ul class="exp-tags"><li>PyTorch</li><li>OpenCV</li><li>CNN</li><li>SE</li><li>Transformer</li><li>1D-CNN</li></ul>
+                    <ul class="exp-links">
+                      <li><a class="exp-link" href="https://github.com/qwo877/Light-and-dark-color-perception-machine" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                        <span class="exp-link-text">明暗色系感知機</span>
+                        <small>GitHub</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                      </a></li>
+                      <li><a class="exp-link" href="https://github.com/qwo877/Ch-En-Translation" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                        <span class="exp-link-text">中英翻譯 Transformer</span>
+                        <small>GitHub</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                      </a></li>
+                      <li><a class="exp-link" href="https://github.com/qwo877/Heart-rhythm-analysis-1D-CNN-" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                        <span class="exp-link-text">心律異常辨識（1D-CNN）</span>
+                        <small>GitHub</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                      </a></li>
+                    </ul>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2025.07</p>
+                    <h3 class="tl-title">清大磨課師：資訊工程導論 95 分</h3>
+                    <p class="exp-text">在網路上找自學資源時偶然發現的大學先修課。從馮·諾伊曼架構、作業系統講到資料結構與演算法的基礎，第一次知道自己自學的那些程式能力，底下到底是建立在什麼東西上。</p>
+                  </li>
+                  <li class="tl-item" id="tl-connect4">
+                    <p class="tl-date">2025 暑假</p>
+                    <h3 class="tl-title">台灣半導體 IC 營 → Connect4（Verilog）</h3>
+                    <p class="tl-sub">陽明交大 × 新思科技</p>
+                    <p class="exp-text">在營隊學了 Verilog，之後把營隊作品延伸成一個四子棋電路。做完才真的體會到硬體裡「並行處理」和「時序控制」有多重要，以前學過的數位邏輯、計算機組織，也第一次在實際專案裡串了起來。</p>
+                    <ul class="exp-tags"><li>Verilog</li><li>數位邏輯</li></ul>
+                    <ul class="exp-links">
+                      <li><a class="exp-link" href="https://github.com/qwo877/connect4" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                        <span class="exp-link-text">connect4</span>
+                        <small>GitHub</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                      </a></li>
+                    </ul>
+                  </li>
+                  <li class="tl-item" id="tl-ytp">
+                    <p class="tl-date">2025.08</p>
+                    <h3 class="tl-title">YTP 少年圖靈計畫：初賽第 10 名，進決賽</h3>
+                    <p class="tl-sub">隊名 "@Nullable"，初賽共 194 隊</p>
+                    <p class="exp-text">第一次參加 YTP。初賽貢獻了 5/7 的題目分數，決賽（第十屆程式挑戰營）貢獻 2/4；認識了更多同好，也在一起鑽題目的過程中學到不少技巧。</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2025</p>
+                    <h3 class="tl-title">社群、營隊與公開課</h3>
+                    <ul class="exp-tags"><li>SITCON 2025 會眾</li><li>THJCC CTF 2025 工作人員</li><li>BioAI 暑期工作坊</li><li>Linux SCINT 2025 資安基礎課程</li><li>IZCC × Ruby Taiwan × SCINT 聯合公開課</li><li>資所未見 · 四校資訊社團聯合工作坊</li></ul>
+                  </li>
+                  
+                </ol>
+              </article>
+            </li>
+
+            <li class="exp" id="exp-hs3" data-star="玉衡" data-taoist="廉貞" data-short="高三">
+              <article class="exp-card" aria-labelledby="exp-hs3-t">
+                <p class="exp-meta"><span class="exp-time">2025 – 2026</span><span class="exp-realm">一</span></p>
+                <h2 class="exp-title" id="exp-hs3-t" tabindex="-1">高三</h2>
+                <p class="exp-sub">台北市立大安高工 · 綜合高中（控制組），含畢業後的暑假</p>
+                <aside class="exp-lore" aria-label="星語">
+                  <p class="lore-name">北斗第五 · 丹元廉貞</p>
+                  <p class="lore-text">玉衡是秤桿上的那根橫桿，也是北斗裡最亮的一顆。廉貞在紫微斗數裡化氣為「囚」：高三被關在書桌前，還被特選放上秤秤了一輪。本來就要渡雷劫，被電剛好而已。</p>
+                </aside>
+                <figure class="exp-gua" data-gua="震">
+                  <figcaption class="gua-text">
+                    <blockquote class="gua-quote"><p>震來虩虩，笑言啞啞。</p><cite class="gua-src">《周易·震卦》</cite></blockquote>
+                    <p class="gua-why">雷先劈下來，笑聲在後頭。被電了一整年，最後還笑得出來。</p>
+                  </figcaption>
+                </figure>
+                <ol class="tl">
+                  <li class="tl-item">
+                    <p class="tl-date">2025.09 – 2026.01</p>
+                    <h3 class="tl-title">陽明交大「人工智慧與深度學習」人才培育課程</h3>
+                    <p class="tl-sub">2025 資訊人才培育秋季班，通過實體面授考核結業</p>
+                    <p class="exp-text">自學 AI 時總把力氣花在實作上，觀念和數學常常被我跳過，做專案時越來越感覺得到這個問題，所以去上了這門課，把 AI 背後的數學和推導補回來。</p>
+                  </li>
+                  <li class="tl-item" id="tl-admission">
+                    <p class="tl-date">2025 – 2026</p>
+                    <h3 class="tl-title">115 學年度特殊選才</h3>
+                    <p class="tl-sub">投了 14 個校系，大多是資工</p>
+                    <dl class="exp-stats">
+                      <div class="exp-stat is-ok"><dt>正取</dt><dd>2</dd></div>
+                      <div class="exp-stat is-wait"><dt>備取</dt><dd>5</dd></div>
+                      <div class="exp-stat is-out"><dt>被刷</dt><dd>7</dd></div>
+                    </dl>
+                    <p class="exp-text">被刷爛了，破大防。</p>
+                    <p class="exp-text">畢竟到特選的時候，我才自學了一年半。</p>
+                    <figure class="exp-quote">
+                      <blockquote><p>資工都不屑我 只能滾去資管 qwo</p></blockquote>
+                      <figcaption>~/mood.log</figcaption>
+                    </figure>
+                    <p class="exp-text">準備備審，是我第一次把將近兩年的自學攤開來看：網頁、競賽程式、硬體、AI，看起來很雜，其實一直在做同一件事弄懂東西怎麼運作，再親手把它做出來。</p>
+                    <p class="exp-text">面試時教授追問模型背後的數學，我才發現：能把東西做出來，不代表說得清楚它為什麼成立。這次被問倒，讓我第一次清楚看見自己的缺口，也是後來開始認真做研究的起點。</p>
+                    <ul class="exp-links">
+                      <li><a class="exp-link" href="article.html?id=wk4vm03">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12.5h5"/></svg>
+                        <span class="exp-link-text">115 特殊選才心得</span>
+                        <small>2026.04.10</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </a></li>
+                    </ul>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2025.11</p>
+                    <h3 class="tl-title">114 資訊月資訊應用技能競賽 · 北區個人組優勝</h3>
+                    <p class="tl-sub">數位內容軟體應用大賽 · 程式語言 Python 組</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2025.12</p>
+                    <h3 class="tl-title">台灣醫療科技展 · 學生產業見習</h3>
+                    <p class="exp-text">看到很多 AI 在醫療上的應用和研究，也撿到一個點子：擷取 WiFi 的通道狀態資訊（CSI），訓練能部署在邊緣的 AI，做資安和隱私風險比較低的老人居家監控。</p>
+                  </li>
+                  <li class="tl-item" id="tl-hpc">
+                    <p class="tl-date">2026.01</p>
+                    <h3 class="tl-title">HPC × AI 2026 高速計算人工智慧冬令營</h3>
+                    <p class="tl-sub">國網中心 × 清大叢集競賽團隊</p>
+                    <p class="exp-text">第一次摸到超級電腦。三天裡學了 MPI 和 OpenMP，也看到以前自學 C++ 時被匆匆帶過的平行計算，原來能讓運算快這麼多。營隊每天都有不同的挑戰和競賽，OpenMP 那場總排名第五，前四名都是助教。</p>
+                    <ul class="exp-tags"><li>超級電腦操作團體獎</li><li>最佳表現個人獎冠軍</li><li>OpenMP 競賽冠軍（學員第一）</li><li>HPC 競賽優勝</li></ul>
+                  </li>
+                  <li class="tl-item" id="tl-scratch">
+                    <p class="tl-date">2025 – 2026</p>
+                    <h3 class="tl-title">能從零做出來，才算真的懂</h3>
+                    <p class="exp-text">為了弄懂 AI，開始把東西從零做一遍：用 NumPy 手刻反向傳播；為教學做了 FunctionFitter，把 MLP 擬合函數的過程畫成 GIF；最後乾脆拿掉所有函式庫，把線性迴歸和小型神經網路逐行翻成 x86-64 組合語言。</p>
+                    <p class="exp-text">組語那個最痛：x87 的浮點堆疊只有 8 格，迴圈多留一個值就崩。印到小數點後六位，以為跟 Python 版一樣；印到 17 位才發現不一樣 x87 的中間結果用 80 位元保留，Python 每一步都捨入成 64 位元。調好 FPU 精度後，參數才逐位元一致。「看起來一樣」不等於「證明一樣」。</p>
+                    <ul class="exp-tags"><li>NumPy</li><li>MLP</li><li>x86-64</li><li>NASM</li><li>x87</li></ul>
+                    <ul class="exp-links">
+                      <li><a class="exp-link" href="https://github.com/qwo877/functionfitter" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                        <span class="exp-link-text">FunctionFitter</span>
+                        <small>GitHub</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                      </a></li>
+                      <li><a class="exp-link" href="https://github.com/qwo877/ML-mod-but-in-assembly" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                        <span class="exp-link-text">ML-mod-but-in-assembly</span>
+                        <small>GitHub</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                      </a></li>
+                    </ul>
+                  </li>
+                  <li class="tl-item" id="tl-rps">
+                    <p class="tl-date">2025 – 2026</p>
+                    <h3 class="tl-title">畢業專題：自動猜拳機器人</h3>
+                    <p class="exp-text">Raspberry Pi 5 控制 3D 列印的機械手，搭配 MediaPipe 即時辨識手勢來猜拳。運算量大的影像辨識丟給 PC，Pi 專心控硬體，中間用 Flask + SocketIO 走 REST API 和 WebSocket；五顆伺服馬達控制手指彎曲，再用 MediaPipe 的 21 個手部關鍵點寫了判斷手指開合的邏輯。</p>
+                    <p class="exp-text">跟 Connect4 一樣，做完才明白：跨領域不是把各科分開學，而是看見它們怎麼一起解決同一個問題。</p>
+                    <ul class="exp-tags"><li>Raspberry Pi 5</li><li>MediaPipe</li><li>Flask</li><li>SocketIO</li><li>伺服馬達</li></ul>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2026</p>
+                    <h3 class="tl-title">社群與競賽</h3>
+                    <ul class="exp-tags"><li>SITCON 2026 會眾</li><li>THJCC CTF 2026 工作人員</li><li>TOI 2026 初選</li></ul>
+                  </li>
+                  <li class="tl-item" id="tl-mobilevit">
+                    <p class="tl-date">2025 – 2026</p>
+                    <h3 class="tl-title">從零實作 MobileViT：一個後來棄置的題目</h3>
+                    <p class="tl-sub">原本的題目：優化 MobileViT 在邊緣裝置上的推論</p>
+                    <p class="exp-text">先把 MobileViT 從零刻出來，再往邊緣裝置的方向動手：試 RMSNorm、比較 Pre-LN 和 Post-LN、做 INT8 量化，也研究 attention 層該用 INT8 還是 INT16。</p>
+                    <p class="exp-text">題目最後放掉了，卻長出兩條後續：要替它挑注意力模組，變成下面的 CNN 注意力模組比對；normalization 的種類和位置怎麼影響梯度，變成畢業後的 Transformer 研究。</p>
+                    <ul class="exp-tags"><li>MobileViT</li><li>RMSNorm</li><li>Pre-LN / Post-LN</li><li>INT8 量化</li></ul>
+                  </li>
+                  <li class="tl-item" id="tl-attention">
+                    <p class="tl-date">2026.05</p>
+                    <h3 class="tl-title">CNN 注意力模組比對</h3>
+                    <p class="tl-sub">人生第一個完整的實驗專案</p>
+                    <p class="exp-text">把七種注意力模組接到輕量 CNN 上做比較，原本是要替 MobileViT 挑出最適合的一個。</p>
+                    <ul class="exp-tags"><li>SE</li><li>CBAM</li><li>GCNet</li><li>SA-Net</li><li>GSoP</li><li>ECA-Net</li><li>ELA</li></ul>
+                    <p class="exp-text">評分不只看 F1 和準確率：自建的評測框架（用 Food-101 跑）還把 FLOPs、推理延遲、GPU 峰值記憶體都算進去，另外自訂了一個「目標成本」（Cost-to-Target：練到目標準確率要花多少訓練成本），想看出哪個模組最適合邊緣裝置。</p>
+                    <p class="exp-text">最後停在一個完整的研究框架，沒走到結論。但怎麼搭實驗框架、怎麼檢查結果、怎麼做消融，都是在這裡第一次認真面對，後來全部帶進了 Transformer 的研究。</p>
+                    <ul class="exp-links">
+                      <!-- 待補：Attention-Module-Benchmark 的 GitHub 連結（qwo877 底下找不到公開的同名 repo；網址確認後照 FunctionFitter 那筆的格式加一個 li） -->
+                      <li><a class="exp-link" href="article.html?id=AM1">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12.5h5"/></svg>
+                        <span class="exp-link-text">相關文章：注意力機制教學（1）</span>
+                        <small>2026.10.25</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </a></li>
+                    </ul>
+                  </li>
+                  <li class="tl-item" id="tl-plantwild">
+                    <p class="tl-date">2026</p>
+                    <h3 class="tl-title">PlantWild v2：野外植物病害分類</h3>
+                    <p class="exp-text">資料集用 PlantWild v2：115 類，全是在野外拍的病害照片，而且沒有附官方切分，切分得自己來。先用 pHash 把長得幾乎一樣的圖片挑掉，免得同一張圖的變體一邊在訓練、一邊在測試；類別名稱統一對照成一份 pw_classes.json，再做分層切分。</p>
+                    <p class="exp-text">上面那套注意力模組比對也在這個資料集上跑，寫了 run_experiment.py 讓整批實驗跑過夜；每組跑多個 seed，用 2σ 當門檻判斷差距算不算數。途中還抓到幾個讓結果無法重現的坑：cudnn.benchmark 和 deterministic 互相打架、np.random 沒設種子、DataLoader 的 worker 沒各自設好種子。</p>
+                    <ul class="exp-tags"><li>PlantWild v2</li><li>pHash 去重</li><li>分層切分</li><li>多 seed</li><li>可重現性</li></ul>
+                  </li>
+                  <li class="tl-item" id="tl-grad">
+                    <p class="tl-date">2026.06</p>
+                    <h3 class="tl-title">從大安高工畢業</h3>
+                  </li>
+                  <li class="tl-item" id="tl-research">
+                    <p class="tl-date">2026.07</p>
+                    <h3 class="tl-title">開始研究 Transformer 的歸一化層與梯度流</h3>
+                    <p class="exp-text">7/2，畢業後的暑假開始，一樣沒有指導。本來只想重現幾篇論文、搞懂 normalization 的種類和位置怎麼影響梯度，結果招牌結論被推翻、以為的機制也被推翻……最後寫成了下一顆星的那篇論文。</p>
+                  </li>
+                  <li class="tl-item" id="tl-holter">
+                    <p class="tl-date">2026.07</p>
+                    <h3 class="tl-title">AI 用於離線 Holter 輔助判讀</h3>
+                    <p class="tl-sub">從 2025 年那個 98% 的心電圖分類長出來的</p>
+                    <p class="exp-text">重構 2025 年寫的心電圖單拍分類時才發現，當年 98% 的準確率，是因為同一位病人的心跳同時出現在訓練和測試資料裡。改成病人完全不重疊的切分後，心房早期收縮（PAC）的 F1 直接掉到 0.04；加進 RR 間期等節律資訊，拉回 0.37，另外也完成了心房顫動（AF）偵測。</p>
+                    <p class="exp-text">後來試的自監督預訓練沒有穩定的幫助，就轉成應用型研究：這套方法能不能真的拿來輔助判讀 24 小時的 Holter 心電圖？實驗前先訂好九項可行性門檻，再把系統改成從原始訊號自動抓 R 峰、逐拍分類、偵測 AF。</p>
+                    <p class="exp-text">結果 R 峰偵測和 AF 負擔估計達到可行標準，PVC 計數和外部資料上的 AF 偵測需要醫師複核，PAC 則沒達標。一份 24 小時紀錄在一般電腦上 3.6 分鐘就能分析完，並產出給醫師複核的報告。</p>
+                    <p class="exp-note">還沒解決的兩個風險：頻繁的早期收縮會被誤判成 AF，雜訊產生的假心跳會被判成 PVC。</p>
+                    <ul class="exp-tags"><li>ECG</li><li>Holter</li><li>RR 間期</li><li>PAC</li><li>AF</li><li>PVC</li></ul>
+                  </li>
+                  <li class="tl-item" id="tl-ai0">
+                    <p class="tl-date">2026.07.29</p>
+                    <h3 class="tl-title">在論壇發了第一篇 AI 教學</h3>
+                    <p class="exp-text">從 if/else 一路寫到多層感知機：不會突然把一堆數學符號砸在你臉上，文章裡的程式碼和輸出都是實際跑出來的。</p>
+                    <ul class="exp-links">
+                      <li><a class="exp-link" href="article.html?id=AI0">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12.5h5"/></svg>
+                        <span class="exp-link-text">AI 教學 #0：從 if/else 到多層感知機</span>
+                        <small>2026.07.29</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </a></li>
+                    </ul>
+                  </li>
+                  <li class="tl-item" id="tl-hipac">
+                    <p class="tl-date">2026.08</p>
+                    <h3 class="tl-title">HiPAC 2026 第五屆國網盃應用程式效能優化競賽</h3>
+                    <p class="tl-sub">隊名「HiPAC 全員被電組」</p>
+                    <p class="exp-text">冬令營之後被推薦參賽。我們是全國決賽裡唯一全由高中生組成的隊伍；我一個人負責量子運算演算法的大題，也幫隊友處理 vLLM 的大題，最後很幸運地在一堆頂大隊伍裡拿到三個獎。</p>
+                    <ul class="exp-tags"><li>全國佳作</li><li>NVIDIA Software Excellence Recognition</li><li>未來之星獎</li></ul>
+                  </li>
+                  <li class="tl-item" id="tl-miniclip">
+                    <p class="tl-date">2026</p>
+                    <h3 class="tl-title">MiniCLIP：從零實作 CLIP</h3>
+                    <p class="exp-text">一樣從零刻，照「假資料 → 真的 encoder → 真資料 → 實驗」的順序一階一階來：先用假資料把 projection head、對比損失和整個 MiniCLIP 串起來跑通。同時把 CLIP、SigLIP、FLIP、CoOp / CoCoOp 和一篇 VLM 綜述讀了一輪。</p>
+                    <ul class="exp-tags"><li>CLIP</li><li>對比學習</li><li>SigLIP</li><li>VLM</li></ul>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2026</p>
+                    <h3 class="tl-title">清大磨課師：微積分一 85 分</h3>
+                    <p class="exp-text">做 AI 研究時深刻感覺到數學不夠用，為了補這塊、也為了大學，去修了清大開的先修微積分一。自然指對數的微積分卡了超久，最後還是過了線上期末考。</p>
+                  </li>
+                </ol>
+              </article>
+            </li>
+
+            <li class="exp" id="exp-uni" data-star="開陽" data-taoist="武曲" data-short="大學">
+              <article class="exp-card" aria-labelledby="exp-uni-t">
+                <p class="exp-meta"><span class="exp-time">2026.09 – 至今</span><span class="exp-realm">未滿一</span></p>
+                <h2 class="exp-title" id="exp-uni-t" tabindex="-1">大學</h2>
+                <p class="exp-sub">國立高雄科技大學 · 資訊管理系</p>
+                <aside class="exp-lore" aria-label="星語">
+                  <p class="lore-name">北斗第六 · 北極武曲</p>
+                  <p class="lore-text">開陽旁邊有顆小小的輔星，以前的人拿它測眼力；道教說北斗其實有九星，多出來的就是左輔、右弼。武曲主行動與決斷。</p>
+                </aside>
+                <figure class="exp-gua" data-gua="升">
+                  <figcaption class="gua-text">
+                    <blockquote class="gua-quote"><p>用見大人，勿恤，南征吉。</p><cite class="gua-src">《周易·升卦》</cite></blockquote>
+                    <p class="gua-why">「用見大人」：第一次有教授幫忙看論文。「南征吉」：學校剛好在南部。</p>
+                  </figcaption>
+                </figure>
+                <ol class="tl">
+                  <li class="tl-item" id="tl-nkust">
+                    <p class="tl-date">2026.09</p>
+                    <h3 class="tl-title">進入國立高雄科技大學 資訊管理系</h3>
+                    <p class="exp-text">也就是 115 特選正取的那一間。</p>
+                  </li>
+                  <li class="tl-item" id="tl-lab">
+                    <p class="tl-date">2026.09 – 2026.10</p>
+                    <h3 class="tl-title">第一次主動找教授</h3>
+                    <p class="exp-text">入學前系主任就建議我主動聯絡做 AI 的教授，我拖了很久才鼓起勇氣寄信給陳彥銘教授。面談時聊到還在進行中的梯度流研究，也被點出一些基礎能力的問題，像是 Jacobian。之後開始旁聽人工智慧創新實驗室的週會，繼續做研究。</p>
+                  </li>
+                  <li class="tl-item" id="tl-taai">
+                    <p class="tl-date">2026.09 – 2026.11<span class="exp-flag">已發表</span></p>
+                    <h3 class="tl-title">TAAI 2026 高中生專題組論文</h3>
+                    <p class="tl-sub exp-paper" lang="en">Which Direction Matters? A Paired Single-Path Ablation of Embedding Re-injection in Post-LN Transformers</p>
+                    <p class="exp-text">快三個月的研究塞進 4 頁，經教授檢視後寄出。最後收斂成一句能直接檢驗的話：</p>
+                    <figure class="exp-quote">
+                      <blockquote><p>救活 Post-LN 的是 forward embedding re-injection；backward gradient bypass 有幫助，但不是必要條件。</p></blockquote>
+                    </figure>
+                    <figure class="exp-seeds">
+                      <div class="seed-row" style="--ok: 0"><span class="seed-name">Post-LN</span><span class="seed-dots" aria-hidden="true"></span><span class="seed-val">0/15</span></div>
+                      <div class="seed-row" style="--ok: 15"><span class="seed-name">re-injection</span><span class="seed-dots" aria-hidden="true"></span><span class="seed-val">15/15</span></div>
+                      <div class="seed-row" style="--ok: 15"><span class="seed-name">切斷 backward 後</span><span class="seed-dots" aria-hidden="true"></span><span class="seed-val">15/15</span></div>
+                      <figcaption>15 個 seeds 裡真的學會任務的數量（配對設計，兩組模型第 0 步逐位元相同）</figcaption>
+                    </figure>
+                    <p class="exp-text">整個研究學到最重要的一課：相關性很強、機制說得通，不代表有因果。</p>
+                    <p class="exp-text">10/21 收到錄取通知，被排在 short oral presentation；照審稿意見改完 camera-ready，11/20–21 在第 31 屆 TAAI 上用英文報告（6 分鐘報告加 1 分鐘 Q&amp;A）。</p>
+                    <p class="exp-text">發表那天，我站在台上，麻了。成為了當天發表最糟糕的那個人qwo</p>
+                    <ul class="exp-links">
+                      <li><a class="exp-link" href="article.html?id=XJP4">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12.5h5"/></svg>
+                        <span class="exp-link-text">論文心得</span>
+                        <small>2026.09.27</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </a></li>
+                      <li><a class="exp-link" href="https://github.com/qwo877/Transformer-Gradient-Flow" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                        <span class="exp-link-text">Transformer-Gradient-Flow</span>
+                        <small>GitHub</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                      </a></li>
+                    </ul>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date">2026.10</p>
+                    <h3 class="tl-title">IEEE Authorship Workshop with IEEE Fellows</h3>
+                    <p class="tl-sub">論文寫作工作坊，3 小時</p>
+                  </li>
+                  <li class="tl-item" id="tl-am1">
+                    <p class="tl-date">2026.10.25</p>
+                    <h3 class="tl-title">注意力機制教學系列開寫</h3>
+                    <p class="exp-text">從卷積的權重出發，一路講到 SE、CBAM、Non-local。</p>
+                    <ul class="exp-links">
+                      <li><a class="exp-link" href="article.html?id=AM1">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12.5h5"/></svg>
+                        <span class="exp-link-text">注意力機制教學（1）：從 SE 到 Non-local</span>
+                        <small>2026.10.25</small>
+                        <svg class="icon exp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </a></li>
+                    </ul>
+                </ol>
+              </article>
+            </li>
+
+            <li class="exp" id="exp-now" data-star="搖光" data-taoist="破軍" data-short="現在">
+              <article class="exp-card" aria-labelledby="exp-now-t">
+                <p class="exp-meta"><span class="exp-time">此刻</span><span class="exp-realm">未完</span></p>
+                <h2 class="exp-title" id="exp-now-t" tabindex="-1">現在</h2>
+                <p class="exp-sub">正在做的事，和下一步</p>
+                <aside class="exp-lore" aria-label="星語">
+                  <p class="lore-name">北斗第七 · 天關破軍</p>
+                  <p class="lore-text">搖光是斗柄的尖端。「斗柄東指，天下皆春」，斗柄指向哪，季節就往哪走。破軍主開創、先破後立，對未來的期許。</p>
+                </aside>
+                <figure class="exp-gua" data-gua="未濟">
+                  <figcaption class="gua-text">
+                    <blockquote class="gua-quote"><p>小狐汔濟，濡其尾。</p><cite class="gua-src">《周易·未濟卦》</cite></blockquote>
+                    <p class="gua-why">小狐狸快游到對岸，尾巴還濕著。六十四卦的最後一卦，還沒完。</p>
+                  </figcaption>
+                </figure>
+                <ol class="tl">
+                  <li class="tl-item">
+                    <p class="tl-date"><span class="tl-status is-doing">進行中</span></p>
+                    <h3 class="tl-title">補數學基礎</h3>
+                    <p class="exp-text">把教授點出來的那些補起來，像是 Jacobian；也在自修線性代數和機率。</p>
+                  </li>
+                  <li class="tl-item" id="tl-wsp">
+                    <p class="tl-date"><span class="tl-status is-doing">進行中</span></p>
+                    <h3 class="tl-title">權重空間編程：直接讀、寫模型的權重</h3>
+                    <p class="tl-sub" lang="en">Weight-Space Programming</p>
+                    <p class="exp-text">先學、先重現，再往深處研究。其中一個實驗，用的就是高二那個幾乎只會吐 &lt;unk&gt; 的英翻中模型：它壞在哪裡我自己最清楚，正好拿來當盲測的標準答案，看光讀權重能不能讀出問題在哪。</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date"><span class="tl-status is-doing">進行中</span></p>
+                    <h3 class="tl-title">116 特殊選才</h3>
+                    <p class="exp-text">對，又來了。進資管之後發現課程重心跟我想打的數學、計算與 AI 底子有落差，也很難跨系修課。這一次不是在選一個系，而是在選一種讓問題帶我學習的方式。</p>
+                    <p class="exp-text">然後，嗚嗚嗚，整個重特炸爛我果然還是太爛了，不知道什麼時候才能成為真正的研究者/電神。</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date"><span class="tl-status is-doing">進行中</span></p>
+                    <h3 class="tl-title">Holter 判讀沒過的那兩關</h3>
+                    <p class="exp-text">PAC 辨識，還有頻繁早期收縮被誤判成 AF。梯度流那篇的理論推導也還要補完整。</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date"><span class="tl-status is-goal">目標</span></p>
+                    <h3 class="tl-title">把論文投進正式組別</h3>
+                    <p class="exp-text">不再是高中生組。</p>
+                  </li>
+                  <li class="tl-item">
+                    <p class="tl-date"><span class="tl-status is-goal">目標</span></p>
+                    <h3 class="tl-title">當研究者，也當老師</h3>
+                    <p class="exp-text">把複雜的概念講清楚是我很享受的事，也能讓自己懂得更深，所以會繼續寫技術文章和 AI 入門教學。</p>
+                  </li>
+                </ol>
+              </article>
+            </li>
+          </ol>
+        </div>
+
+        <footer class="exp-panel-foot">
+          <p class="exp-motto" data-show="overview">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 20 9 8.5l4 6.5 2.5-4L21.5 20Z"/></svg>
+            觀山易，行山難
+          </p>
+          <p class="exp-keys" data-show="overview"><kbd>←</kbd><kbd>→</kbd> 步罡踏斗</p>
+          <div class="exp-pager" data-show="detail">
+            <button class="exp-step is-prev" id="expPrev" type="button"><span class="exp-step-dir">← 上一顆</span><span class="exp-step-name"></span></button>
+            <button class="exp-step is-next" id="expNext" type="button"><span class="exp-step-dir">下一顆 →</span><span class="exp-step-name"></span></button>
+          </div>
+        </footer>
+      </div>
+
+      <p class="sr-only" id="expLive" aria-live="polite"></p>
     </section>
   </main>
 

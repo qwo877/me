@@ -3,13 +3,10 @@
     { name: '首頁',  href: './',           path: '~',         match: ['home.html', 'index.html', ''] },
     { name: '關於我', href: 'about.html',   path: '~/about',   match: ['about.html'] },
     { name: '技能樹', href: 'Skill.html',   path: '~/skills',  match: ['skill.html'] },
-    { name: '經歷',  toast: true,           path: '~/exp',     toastImg: 'images/855301079788027914.png' },
+    { name: '經歷',  href: 'experience.html', path: '~/exp',   match: ['experience.html'] },
     { name: '論壇',  href: 'article.html', path: '~/forum',   match: ['article.html'] },
     { name: '友站',  href: 'friend.html',  path: '~/friends', match: ['friend.html'] },
   ];
-
-
-  const EXTRA_PATHS = { 'experience.html': '~/exp' };
 
   const FAVICON_NORMAL = 'images/1276100847951941776.png';
   const FAVICON_HIDDEN = 'images/4751354.webp';
@@ -28,7 +25,7 @@
   function currentPath() {
     const cur = currentFile();
     const page = PAGES.find(p => p.match && p.match.includes(cur));
-    let path = page ? page.path : (EXTRA_PATHS[cur] || '~');
+    let path = page ? page.path : '~';
     const id = new URLSearchParams(location.search).get('id');
     if (cur === 'article.html' && id) path += '/' + id;
     return path;
