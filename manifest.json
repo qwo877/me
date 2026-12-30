@@ -4,7 +4,7 @@
       "id": "AI1",
       "title": "AI 教學 #1:AI的基礎數學與理論",
       "description": "從AI的基礎數學原理出發，深入理解神經網路與 PyTorch 的運作機制。",
-      "date": "2026-11-26",
+      "date": "2026-12-30",
       "tags": ["AI", "教學","數學"],
       "file": "articles/AI1.md"
     },
